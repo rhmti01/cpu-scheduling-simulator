@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Web-based CPU scheduling simulator (FCFS, SJF, SRTF, Round Robin) with waiting/turnaround time metrics.">
+    <meta name="author" content="Abolfazl Rahmati">
+    <title>CPU Scheduling Simulator - Abolfazl Rahmati</title>
+    <link rel="icon" href="./public/javascript.svg" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">پروژه سیستم عامل - ابوالفضل رحمتی</p>
+                <h1>شبیه‌ساز زمان‌بندی پردازنده</h1>
+                <p class="lede">فرآیندها را اضافه کنید، الگوریتم را انتخاب کنید و بلافاصله نتایج FCFS، SJF، SRTF و Round Robin را ببینید.</p>
+            </div>
+        </header>
+
+        <section id="input-section">
+            <div class="section-head">
+                <h2>افزودن فرآیندها</h2>
+                <p>شناسه، زمان ورود و زمان اجرا را وارد کنید. چندین فرآیند اضافه کنید تا بار کاری ساخته شود.</p>
+            </div>
+            <form id="process-form" class="card">
+                <div class="field">
+                    <label for="process-id">شناسه فرآیند</label>
+                    <input type="text" id="process-id" placeholder="مثلاً P1" required>
+                </div>
+                <div class="field">
+                    <label for="arrival-time">زمان ورود</label>
+                    <input type="number" id="arrival-time" placeholder="0" min="0" required>
+                </div>
+                <div class="field">
+                    <label for="burst-time">زمان اجرا (Burst)</label>
+                    <input type="number" id="burst-time" placeholder="1" min="1" required>
+                </div>
+                <button type="submit" class="primary">افزودن فرآیند</button>
+            </form>
+
+            <div class="list-actions">
+                <h3>فرآیندهای فعلی</h3>
+                <button id="clear-processes" class="ghost">پاک کردن همه</button>
+            </div>
+            <ul id="process-list" class="process-list"></ul>
+        </section>
+
+        <section id="algorithm-section">
+            <div class="section-head">
+                <h2>انتخاب الگوریتم</h2>
+                <p>الگوریتم زمان‌بندی را انتخاب کنید. برای Round Robin، کوانتوم زمانی در صورت عدم تنظیم , پیش‌فرض مقدار 2 قرار داده شده است.</p>
+            </div>
+            <div class="algorithm-options card">
+                <button data-alg="FCFS" class="chip">FCFS</button>
+                <button data-alg="SJF" class="chip">SJF (غیر پیش‌گیرانه)</button>
+                <button data-alg="SRTF" class="chip">SRTF (پیش‌گیرانه)</button>
+                <div class="rr-option">
+                    <input type="number" id="quantum" placeholder="کوانتوم (پیش‌فرض ۲)" min="1">
+                    <button data-alg="RR" class="chip">Round Robin</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="output-section">
+            <div class="section-head">
+                <h2>نتایج شبیه‌سازی</h2>
+                <p>نتایج شامل زمان تکمیل، انتظار و گردش کار به‌همراه میانگین‌ها است.</p>
+            </div>
+            <div id="results" class="card results-card">
+                <p class="muted">الگوریتمی را اجرا کنید تا نتایج نمایش داده شود.</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="./src/app.js"></script>
+</body>
+</html>

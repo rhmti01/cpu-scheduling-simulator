@@ -1,0 +1,350 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    font-family: 'Vazirmatn', 'Poppins', sans-serif;
+    direction: rtl;
+    background: #0f0f0f;
+    color: #f2f2f2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(6px);
+    animation: fadeIn 0.7s ease;
+}
+
+.hero {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #d0d0d0;
+    font-weight: 600;
+    margin: 0 0 6px;
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: 2.4rem;
+    color: #ffffff;
+}
+
+.lede {
+    margin: 0;
+    color: #e0e0e0;
+    line-height: 1.6;
+}
+
+section {
+    margin-bottom: 28px;
+}
+
+.section-head h2 {
+    margin: 0 0 6px;
+    color: #f2f2f2;
+}
+
+.section-head p {
+    margin: 0 0 14px;
+    color: #cfcfcf;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+label {
+    font-weight: 600;
+    color: #d8d8d8;
+}
+
+input[type="text"],
+input[type="number"] {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.07);
+    color: #f5f5f5;
+    transition: border-color 0.25s, transform 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #cccccc;
+    box-shadow: 0 0 0 3px rgba(200, 200, 200, 0.18);
+    transform: translateY(-1px);
+}
+
+button {
+    cursor: pointer;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.2s, box-shadow 0.25s, background 0.25s;
+}
+
+.primary {
+    background: #555;
+    color: #f8f8f8;
+    padding: 12px 16px;
+    width: 100%;
+}
+
+.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+}
+
+.ghost {
+    background: transparent;
+    color: #d0d0d0;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 8px 14px;
+}
+
+.ghost:hover {
+    border-color: #e0e0e0;
+    transform: translateY(-2px);
+}
+
+.chip {
+    background: #4a4a4a;
+    color: #f3f3f3;
+    padding: 12px 16px;
+    min-width: 140px;
+}
+
+.chip:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+    -webkit-transform: translateY(-1.5px);
+    -moz-transform: translateY(-1.5px);
+    -ms-transform: translateY(-1.5px);
+    -o-transform: translateY(-1.5px);
+}
+
+.chip.active {
+    border: 2px solid #f2f2f2;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08);
+}
+
+.algorithm-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.rr-option {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.rr-option input {
+    width: 180px;
+}
+
+.list-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 18px 0 10px;
+}
+
+.process-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.process-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 12px 14px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.process-list li:hover {
+    transform: translateY(-2px);
+    border-color: #dcdcdc;
+}
+
+.remove-btn {
+    background: #666;
+    color: #f9f9f9;
+    padding: 8px 12px;
+}
+
+.remove-btn:hover {
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 10px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+thead {
+    background: #3a3a3a;
+}
+
+th {
+    color: #f1f1f1;
+    padding: 14px 10px;
+    font-weight: 700;
+}
+
+td {
+    padding: 12px 10px;
+    text-align: center;
+    color: #f0f0f0;
+    background: rgba(255, 255, 255, 0.02);
+}
+
+tbody tr:nth-child(even) td {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.averages {
+    margin: 12px 0 0;
+    font-weight: 700;
+    color: #e6e6e6;
+    text-align: center;
+}
+
+.muted {
+    color: #bdbdbd;
+    margin: 0;
+}
+
+.results-card {
+    min-height: 140px;
+    overflow-x: auto;
+}
+
+.results-card table {
+    min-width: 520px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 720px) {
+    body {
+        padding: 16px 10px;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .container {
+        padding: 16px;
+    }
+    .hero {
+        flex-direction: column;
+        gap: 8px;
+    }
+    h1 {
+        font-size: 1.8rem;
+    }
+    h2 {
+        font-size: 1.2rem;
+    }
+    p,
+    label,
+    button,
+    input {
+        font-size: 0.95rem;
+    }
+    .algorithm-options {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    .card {
+        padding: 12px;
+    }
+    .primary,
+    .chip {
+        width: 100%;
+        padding: 10px 12px;
+    }
+    .rr-option {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .rr-option input {
+        width: 100%;
+        padding: 10px 12px;
+    }
+    .process-list {
+        gap: 8px;
+    }
+    .process-list li {
+        padding: 10px 12px;
+    }
+    table {
+        font-size: 0.95rem;
+    }
+    th,
+    td {
+        padding: 10px 8px;
+    }
+}
+
