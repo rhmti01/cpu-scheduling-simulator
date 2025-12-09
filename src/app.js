@@ -121,7 +121,7 @@ const displayResults = (items, algorithmLabel) => {
     const table = document.createElement("table");
     const thead = document.createElement("thead");
     const headerRow = document.createElement("tr");
-    ["شناسه", "ورود", "اجرا", "تکمیل", "انتظار", "گردش کار"].forEach(
+    ["شناسه", "ورود", "اجرا", "تکمیل", "انتظار", "بازگشت"].forEach(
         (text) => {
             const th = document.createElement("th");
             th.textContent = text;
@@ -160,7 +160,7 @@ const displayResults = (items, algorithmLabel) => {
     averages.className = "averages";
     averages.textContent = `میانگین انتظار: ${avgWaiting.toFixed(
         2
-    )} | میانگین گردش کار: ${avgTurnaround.toFixed(2)}`;
+    )} | میانگین بازگشت : ${avgTurnaround.toFixed(2)}`;
     resultsDiv.appendChild(averages);
 };
 
