@@ -116,7 +116,7 @@ const renderProcessList = () => {
     });
 };
 
-const displayResults = (items, algorithmLabel) => {
+const displayResults = (items, algorithmLabel, schedule = null) => {
     const { avgWaiting, avgTurnaround } = calculateAverages(items);
     const table = document.createElement("table");
     const thead = document.createElement("thead");
@@ -162,6 +162,66 @@ const displayResults = (items, algorithmLabel) => {
         2
     )} | میانگین بازگشت : ${avgTurnaround.toFixed(2)}`;
     resultsDiv.appendChild(averages);
+
+    // Optional Gantt chart (after main table and averages)
+    if (schedule && schedule.length > 0) {
+        const ganttWrapper = document.createElement("div");
+        ganttWrapper.className = "gantt";
+
+        const ganttTitle = document.createElement("h4");
+        ganttTitle.className = "gantt-title";
+        ganttTitle.textContent = "نمودار گانت";
+        ganttWrapper.appendChild(ganttTitle);
+
+        const ganttRow = document.createElement("div");
+        ganttRow.className = "gantt-row";
+
+        const timePoints = new Set();
+
+        schedule.forEach((segment) => {
+            const duration = segment.end - segment.start;
+            if (duration <= 0) return;
+
+            const block = document.createElement("div");
+            block.className = "gantt-block";
+            block.style.flex = String(duration);
+
+            const label = document.createElement("span");
+            label.className = "gantt-label";
+            label.textContent = segment.id;
+            block.appendChild(label);
+
+            ganttRow.appendChild(block);
+
+            timePoints.add(segment.start);
+            timePoints.add(segment.end);
+        });
+
+        ganttWrapper.appendChild(ganttRow);
+
+        const ticksRow = document.createElement("div");
+        ticksRow.className = "gantt-ticks";
+
+        const sortedPoints = Array.from(timePoints).sort((a, b) => a - b);
+        if (sortedPoints.length > 0) {
+            const minTime = sortedPoints[0];
+            const maxTime = sortedPoints[sortedPoints.length - 1];
+            const total = Math.max(1, maxTime - minTime);
+
+            sortedPoints.forEach((t) => {
+                const tick = document.createElement("span");
+                tick.className = "gantt-tick";
+                tick.textContent = t;
+                const ratio = (t - minTime) / total;
+                tick.style.left = `${ratio * 100}%`;
+                ticksRow.appendChild(tick);
+            });
+        }
+
+        ganttWrapper.appendChild(ticksRow);
+
+        resultsDiv.appendChild(ganttWrapper);
+    }
 };
 
 // Algorithms
@@ -170,12 +230,18 @@ const fcfs = (items) => {
         (a, b) => a.arrivalTime - b.arrivalTime
     );
     let currentTime = 0;
+    const schedule = [];
     processesCopy.forEach((p) => {
-        if (currentTime < p.arrivalTime) currentTime = p.arrivalTime;
-        currentTime += p.burstTime;
-        p.completionTime = currentTime;
+        if (currentTime < p.arrivalTime) {
+            currentTime = p.arrivalTime;
+        }
+        const start = currentTime;
+        const end = start + p.burstTime;
+        currentTime = end;
+        p.completionTime = end;
+        schedule.push({ id: p.id, start, end });
     });
-    displayResults(processesCopy, "FCFS");
+    displayResults(processesCopy, "FCFS", schedule);
 };
 
 const sjf = (items) => {
@@ -184,6 +250,7 @@ const sjf = (items) => {
     );
     const completed = [];
     let currentTime = 0;
+    const schedule = [];
     while (remaining.length > 0) {
         const available = remaining.filter((p) => p.arrivalTime <= currentTime);
         if (available.length === 0) {
@@ -192,12 +259,15 @@ const sjf = (items) => {
         }
         available.sort((a, b) => a.burstTime - b.burstTime);
         const shortest = available[0];
-        currentTime += shortest.burstTime;
-        shortest.completionTime = currentTime;
+        const start = currentTime;
+        const end = start + shortest.burstTime;
+        currentTime = end;
+        shortest.completionTime = end;
+        schedule.push({ id: shortest.id, start, end });
         completed.push(shortest);
         remaining = remaining.filter((p) => p !== shortest);
     }
-    displayResults(completed, "SJF (غیر پیش‌گیرانه)");
+    displayResults(completed, "SJF (غیر پیش‌گیرانه)", schedule);
 };
 
 const srtf = (items) => {
@@ -206,6 +276,9 @@ const srtf = (items) => {
     );
     const completed = [];
     let currentTime = 0;
+    const schedule = [];
+    let current = null;
+    let currentStart = 0;
     while (completed.length < all.length) {
         const available = all.filter(
             (p) => p.arrivalTime <= currentTime && p.remainingTime > 0
@@ -216,6 +289,15 @@ const srtf = (items) => {
         }
         available.sort((a, b) => a.remainingTime - b.remainingTime);
         const shortest = available[0];
+
+        if (!current || current.id !== shortest.id) {
+            if (current) {
+                schedule.push({ id: current.id, start: currentStart, end: currentTime });
+            }
+            current = shortest;
+            currentStart = currentTime;
+        }
+
         shortest.remainingTime -= 1;
         currentTime += 1;
         if (shortest.remainingTime === 0) {
@@ -223,7 +305,12 @@ const srtf = (items) => {
             completed.push(shortest);
         }
     }
-    displayResults(all, "SRTF (پیش‌گیرانه)");
+
+    if (current) {
+        schedule.push({ id: current.id, start: currentStart, end: currentTime });
+    }
+
+    displayResults(all, "SRTF (پیش‌گیرانه)", schedule);
 };
 
 const rr = (items, quantum = 2) => {
@@ -233,6 +320,7 @@ const rr = (items, quantum = 2) => {
     const queue = [];
     let currentTime = 0;
     let index = 0;
+    const schedule = [];
 
     while (queue.length > 0 || index < all.length) {
         while (index < all.length && all[index].arrivalTime <= currentTime) {
@@ -248,6 +336,7 @@ const rr = (items, quantum = 2) => {
         const current = queue.shift();
         const slice = Math.min(quantum, current.remainingTime);
 
+        const start = currentTime;
         for (let i = 0; i < slice; i++) {
             current.remainingTime -= 1;
             currentTime += 1;
@@ -256,6 +345,8 @@ const rr = (items, quantum = 2) => {
                 index++;
             }
         }
+        const end = currentTime;
+        schedule.push({ id: current.id, start, end });
 
         if (current.remainingTime > 0) {
             queue.push(current);
@@ -264,7 +355,7 @@ const rr = (items, quantum = 2) => {
         }
     }
 
-    displayResults(all, `Round Robin (q=${quantum})`);
+    displayResults(all, `Round Robin (q=${quantum})`, schedule);
 };
 
 // Events
